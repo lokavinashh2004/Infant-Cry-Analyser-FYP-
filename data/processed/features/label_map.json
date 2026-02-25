@@ -1,0 +1,11 @@
+{
+    "belly_pain": 0,
+    "burping": 1,
+    "cold_hot": 2,
+    "discomfort": 3,
+    "hungry": 4,
+    "lonely": 5,
+    "pain": 6,
+    "scared": 7,
+    "tired": 8
+}

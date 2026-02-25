@@ -1,0 +1,7 @@
+librosa
+soundfile
+numpy
+tensorflow
+scikit-learn
+flask
+flask-cors

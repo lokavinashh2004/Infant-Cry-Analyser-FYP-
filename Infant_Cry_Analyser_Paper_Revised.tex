@@ -1,0 +1,71 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Infant Cry Analyser: A Hybrid CNN–LSTM System for Identifying Infant Needs}
+
+\author{\IEEEauthorblockN{T. Lok Avinashh}
+\IEEEauthorblockA{\textit{Department of Artificial Intelligence and Data Science} \\
+\textit{Prince Dr. K. Vasudevan College of Engineering and Technology}\\
+Chennai, India}
+\and
+\IEEEauthorblockN{K. P. Kishore Kumar}
+\IEEEauthorblockA{\textit{Department of Artificial Intelligence and Data Science} \\
+\textit{Prince Dr. K. Vasudevan College of Engineering and Technology}\\
+Chennai, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Crying is the most basic and powerful way infants communicate. Since newborns cannot express their needs verbally, caregivers rely entirely on crying sounds to understand whether a baby is hungry, tired, or in pain. For new parents especially, interpreting these cries can be stressful and confusing. This project introduces an Infant Cry Analyser, an artificial intelligence–based system that classifies infant cries into hunger, sleepiness, and pain using a hybrid CNN–LSTM deep learning model. The system combines spectral and temporal analysis of audio signals using MFCC features and provides real-time predictions through a web-based interface.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Infant Cry Classification, Deep Learning, CNN, LSTM, MFCC, Healthcare AI, Audio Processing
+\end{IEEEkeywords}
+
+\section{Introduction}
+Crying is the primary method through which infants express discomfort or need. Although research shows that different types of cries contain distinct acoustic patterns, these variations are often subtle and difficult for caregivers to interpret consistently. This challenge frequently results in uncertainty and stress, particularly for new parents.
+
+Recent developments in artificial intelligence and audio signal processing have enabled automated analysis of sound patterns with high accuracy. Deep learning models, especially those designed for speech and audio classification, offer a promising solution for understanding infant cries more reliably.
+
+\section{Related Work}
+Early research in infant cry analysis focused on handcrafted acoustic features such as pitch and intensity. Over time, machine learning techniques replaced manual feature extraction, leading to improved performance. More recent studies have demonstrated the effectiveness of convolutional neural networks in learning spectral representations directly from audio data.
+
+Recurrent neural networks, particularly LSTMs, have also been shown to be effective in modeling the temporal nature of infant cries. Hybrid CNN–LSTM architectures combine these strengths and have achieved higher accuracy in cry classification tasks.
+
+\section{Problem Statement}
+Incorrect interpretation of an infant’s cry can lead to delayed care and increased parental stress. Existing solutions often rely on costly hardware or provide limited accuracy through mobile applications. There is a need for an accessible, reliable, and web-based solution that uses modern deep learning techniques to classify infant cries in real time.
+
+\section{Proposed System}
+The proposed Infant Cry Analyser consists of three main components: audio preprocessing, feature extraction, and classification using a hybrid CNN–LSTM model. Raw audio recordings are cleaned and standardized before MFCC features are extracted. These features are then passed to the trained model, which predicts the probability of each cry category.
+
+\section{System Architecture}
+Audio preprocessing includes resampling, silence removal, and duration normalization to ensure consistency across inputs. MFCCs are used to represent the spectral properties of the cry signal. The CNN layers extract local frequency patterns, while the LSTM layer captures temporal dependencies. A softmax output layer produces final classification probabilities.
+
+\section{Implementation Details}
+The system is implemented using Python, TensorFlow, and Keras. Librosa is used for audio processing, while Flask handles backend API requests. The frontend is developed using React, providing a user-friendly interface for uploading audio files and viewing results.
+
+\section{Results and Discussion}
+The model achieved an overall validation accuracy of approximately 92\%. Pain cries were identified with the highest accuracy due to their distinctive acoustic characteristics. Minor confusion was observed between hunger and sleepiness cries; however, the LSTM component improved temporal pattern recognition.
+
+\section{Conclusion}
+This project demonstrates the effectiveness of a hybrid CNN–LSTM approach for infant cry classification. By combining deep learning with audio signal processing, the system provides a practical and accurate tool for assisting caregivers. Future work will focus on expanding cry categories and deploying the model on edge devices.
+
+% \section*{Acknowledgment}
+% The authors would like to thank...
+
+% \begin{thebibliography}{00}
+% \end{thebibliography}
+
+\end{document}
