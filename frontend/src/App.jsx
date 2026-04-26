@@ -10,6 +10,7 @@ import { UploadCard } from './components/UploadCard';
 import { Button } from './components/Button';
 import { ResultCard } from './components/ResultCard';
 import { LoadingSpinner } from './components/LoadingSpinner';
+import { Chatbot } from './components/Chatbot';
 
 function App() {
   const [file, setFile] = useState(null);
@@ -212,37 +213,14 @@ function App() {
                   className={result.class}
                   confidence={result.confidence}
                 />
-
-                {/* Gemini Model Result Section */}
-                {result.gemini_model && (
-                  <motion.div
-                    className="result-card"
-                    style={{ marginTop: 'var(--space-6)', background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05))' }}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                  >
-                    <div className="result-header">
-                      <h3 className="result-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        ✨ Gemini Advanced Analysis (Model 2.0 Flash)
-                      </h3>
-                      <span className="result-badge" style={{ backgroundColor: 'rgba(124, 58, 237, 0.2)', color: '#a78bfa' }}>
-                        {result.gemini_model.category || "Processing..."}
-                      </span>
-                    </div>
-
-                    <div className="recommendation-section" style={{ marginTop: 'var(--space-4)' }}>
-                      <div className="recommendation-content" style={{ padding: '0' }}>
-                        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
-                          {result.gemini_model.raw || "No detailed explanation available."}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* BabyCare Assistant Chatbot Section */}
+        <div style={{ marginTop: 'var(--space-8)' }}>
+          <Chatbot cryResult={result} />
         </div>
       </main>
 

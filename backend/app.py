@@ -6,7 +6,11 @@ import tensorflow as tf
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import tempfile
+from dotenv import load_dotenv
 from age_classifier import classify_age_group
+
+# Load environment variables from .env
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '.env'))
 
 app = Flask(__name__)
 CORS(app)
@@ -154,10 +158,79 @@ def predict_endpoint():
             except:
                 pass
 
+@app.route('/chat', methods=['POST'])
+def chat_endpoint():
+    """Baby-care chatbot powered by Gemini — presented as a helpful assistant, not as a raw AI API."""
+    data = request.get_json()
+    if not data or 'message' not in data:
+        return jsonify({"error": "No message provided"}), 400
+
+    user_message = data['message'].strip()
+    cry_context = data.get('cry_result', None)  # Optional cry analysis result for context
+
+    api_key = os.getenv("GEMINI_API_KEY", "")
+    if not api_key:
+        return jsonify({"reply": "⚠️ The assistant is not configured yet. Please add your GEMINI_API_KEY to the backend/.env file."}), 200
+
+    try:
+        import google.generativeai as genai
+        genai.configure(api_key=api_key)
+
+        # Build a context-aware system prompt
+        system_prompt = (
+            "You are BabyCare Assistant, a warm and supportive guide for parents of infants. "
+            "You specialise in infant care: soothing crying babies, feeding schedules, sleep routines, "
+            "common health concerns, and understanding baby cues. "
+            "Always be empathetic, calm, and practical. Keep answers concise (3-5 sentences). "
+            "If the parent seems distressed, acknowledge their feelings first. "
+            "Never diagnose medical conditions — always recommend a doctor for serious concerns. "
+            "Do NOT mention Gemini, Google, or AI in your replies — you are simply BabyCare Assistant."
+        )
+
+        # If there is a cry analysis result, inject it as context
+        context_note = ""
+        if cry_context:
+            cry_class = cry_context.get('class', 'unknown')
+            cry_conf = cry_context.get('confidence', 0)
+            context_note = (
+                f"\n\nContext: The parent just analysed their baby's cry. "
+                f"The result was '{cry_class}' with {cry_conf*100:.0f}% confidence. "
+                f"Please tailor your advice to this result if relevant."
+            )
+
+        full_prompt = system_prompt + context_note + "\n\nParent's question: " + user_message
+
+        models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+        reply = None
+        errors = []
+        
+        for model_name in models_to_try:
+            try:
+                model = genai.GenerativeModel(model_name)
+                response = model.generate_content(full_prompt)
+                reply = response.text.strip()
+                break
+            except Exception as e:
+                errors.append(f"{model_name}: {str(e)}")
+                continue
+
+        if not reply:
+            error_details = " | ".join(errors)
+            if "API key" in error_details or "API_KEY_INVALID" in error_details or "renew the API key" in error_details:
+                reply = "Oops! My brain cannot connect right now because the Gemini API key in `backend/.env` is either invalid or expired. Please generate a new key at Google AI Studio and update the file! 💙"
+            else:
+                reply = f"System Note: Could not connect to Gemini API. Error details: {error_details}"
+
+        return jsonify({"reply": reply})
+
+    except Exception as e:
+        print(f"Chat Error: {e}")
+        return jsonify({"reply": "I'm having trouble right now. Please try again shortly. 💙"}), 200
+
+
 @app.route('/health', methods=['GET'])
 def health_check():
     return jsonify({"status": "healthy"}), 200
 
 if __name__ == '__main__':
-    # Disable reloader because model loading is heavy and can trigger false positives on Windows
     app.run(debug=True, port=5000, use_reloader=False)

@@ -1,0 +1,47 @@
+Total slides: 8
+
+--- Slide 0 ---
+  Shape 0 (TextBox 6): TENTATIVE TITLE
+  Shape 1 (TextBox 7): Batch No.1 | Team members |      1.T.Lok Avinashh(411622243022) |        2.K.P.Kishore Kumar(411622243019) | 
+  Shape 2 (Slide Number Placeholder 9): 1
+  Shape 3 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 1 ---
+  Shape 0 (Content Placeholder 2): Babies usually cry for several reasons such as hunger, pain, discomfort, sleepiness and sickness, but parents often find it difficult to accurately identify the exact need, especially without experience. | To analyze baby crying sounds using advanced audio signal processing techniques like MFCCs, spectrograms, and noise filtering, enabling the extraction of meaningful patterns from the audio. | To provide fast and real-time cry classification results through a simple, intuitive, and user-friendly mobile or web interface that allows parents to record or upload the baby’s cry easily. | To assist parents in understanding their baby’s needs more accurately and quickly, reducing stress, improving decision-making, and enhancing the overall quality of child care. |  |  |  |  |  | 
+  Shape 1 (Rectangle 5): Objective of the Project
+  Shape 2 (Slide Number Placeholder 4): 2
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 2 ---
+  Shape 0 (Content Placeholder 2): Babies communicate mainly through crying, but different cry types (hunger, pain, discomfort, sleepiness, colic, sickness) often sound very similar to parents, making it extremely challenging to understand the baby’s exact need, especially for new or inexperienced caregivers. | Incorrect interpretation of baby cries can result in delayed responses, increased parental stress, and situations where the baby’s needs remain unmet, affecting both comfort and health. This creates a strong need for a more reliable and scientific approach. | Currently, there is no efficient, accessible, and AI-driven system that can automatically analyze a baby’s cry and provide real-time, accurate feedback to parents about the cause of crying, leaving them dependent solely on guesswork and experience. | 
+  Shape 1 (Rectangle 5): PROBLEM STATEMENT
+  Shape 2 (Slide Number Placeholder 4): 3
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 3 ---
+  Shape 0 (Content Placeholder 2): The proposed system records or receives the baby’s cry and applies audio preprocessing techniques such as noise removal, MFCC extraction, and spectrogram generation to convert raw audio into meaningful features suitable for analysis. | A deep learning-based classification model (CNN/LSTM) is used to analyze these features and accurately identify the baby’s need by categorizing the cry into types such as hunger, pain, discomfort, sleepiness, colic, or sickness. | The system provides real-time prediction results through a simple and intuitive mobile or web interface, offering parents instant insights and alerts, helping them respond quickly and confidently to the baby’s needs.
+  Shape 1 (Rectangle 5): PROPOSED SYSTEM
+  Shape 2 (Slide Number Placeholder 4): 4
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 4 ---
+  Shape 0 (Rectangle 5): Block diagram (if applicable)
+  Shape 1 (Slide Number Placeholder 4): 5
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 5 ---
+  Shape 0 (Content Placeholder 2):  Python 3.9+ with ML libraries such as TensorFlow/PyTorch, Librosa, NumPy, and Scikit-learn for building the AI model. | Development tools such as FastAPI/Flask for backend, Flutter/React for UI, MongoDB/Firebase for storage, and Git/Postman for testing. | A good quality microphone or smartphone to record baby cry audio samples for analysis and model training. | A computer with minimum i3/i5 processor, 8 GB RAM, and 256–512 GB storage for developing and testing the system.
+  Shape 1 (Rectangle 5):  Hardware & Software Requirements
+  Shape 2 (Slide Number Placeholder 4): 6
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 6 ---
+  Shape 0 (Content Placeholder 2): The AI Cry Analyzer successfully identifies different baby cry types using audio processing and deep learning, helping parents understand their baby's needs more accurately. | The system provides fast, real-time predictions through a simple user interface, making it practical and easy to use in daily parenting situations. | Overall, the project demonstrates how AI can support childcare by reducing parental stress, improving response time, and enhancing the overall quality of infant care. |  |  | 
+  Shape 1 (Rectangle 5): Conclusion
+  Shape 2 (Slide Number Placeholder 4): 7
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 7 ---
+  Shape 0 (Content Placeholder 2):  |  | THANK YOU
+  Shape 1 (Slide Number Placeholder 4): 8
+  Shape 2 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1

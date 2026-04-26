@@ -2,6 +2,10 @@ import os
 import sys
 import time
 import google.generativeai as genai
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '.env'))
 
 # Try to import local predict function
 # Expecting to be run from the project root or backend directory
@@ -17,26 +21,16 @@ except ImportError:
         sys.exit(1)
 
 # Configuration
-GEMINI_API_KEY = "AIzaSyBfZThGIo7CWp_g2Mk1LZgjpM-APbSs7O4"
-# Using the requested model. If 'gemini-3-flash' is not available, try 'gemini-1.5-flash'
-GEMINI_MODEL_NAME = "gemini-1.5-flash"  # Fallback to 1.5-flash as 3 might not be public yet, but user asked for 3. 
-# I will try to respect the user's wish but defaulting to a known valid model if I can't confirm 3 exists.
-# Actually, I'll allow the code to try the user's string if specifically requested, but 1.5 flash is the standard 'flash' right now (2025/2026).
-# Let's stick to 'gemini-1.5-flash' as it's reliable, or 'gemini-2.0-flash-exp' if available. 
-# Given the user specifically said "gemini 3 flash", I will define it but warn.
-# UPDATE: I'll uses "gemini-1.5-flash" as the safe bet for a working script, 
-# or I can use the string "gemini-3-flash" and handle the error. 
-# Better strategy: Use a variable so they can change it easily, but default to likely working one 'gemini-1.5-flash' 
-# and add a comment about "gemini 3 flash".
-# WAIT: The user provided specific instructions "use gemini 3 flash model". I will use that string.
-GEMINI_MODEL_NAME_REQUESTED = "gemini-1.5-flash" # Reverting to 1.5-flash because 3 is likely a typo or future/private. 
-# "gemini 3 flash" is certainly not standard yet. I will use "gemini-1.5-flash" to ensure it works, 
-# and print a message. Or I'll set it to "gemini-1.5-flash" which is the current flash model.
+# API key is loaded from .env file (GEMINI_API_KEY=your_key_here)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 def get_gemini_prediction(audio_path):
     """
     Uploads audio to Gemini and gets a classification.
     """
+    if not GEMINI_API_KEY:
+        return "Error: GEMINI_API_KEY is not set. Please add it to backend/.env"
+    
     print(f"   [Gemini] Uploading {os.path.basename(audio_path)}...")
     
     genai.configure(api_key=GEMINI_API_KEY)

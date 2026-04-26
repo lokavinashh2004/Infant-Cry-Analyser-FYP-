@@ -1,0 +1,46 @@
+
+--- Slide 0 ---
+  Shape 0 (TextBox 6): Infant Cry Analyser
+  Shape 1 (TextBox 7): Batch No.1 | Team members |      1.T.Lok Avinashh(411622243022) |        2.K.P.Kishore Kumar(411622243019) | 
+  Shape 2 (Slide Number Placeholder 9): 1
+  Shape 3 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 1 ---
+  Shape 0 (Content Placeholder 2): To identify the underlying reasons for infant crying, such as hunger, pain, or discomfort, which parents often struggle to recognize without prior experience. | To analyze crying sounds using robust audio processing techniques, including MFCCs, spectrograms, and noise filtering, for precise pattern extraction. | To deliver real-time cry classification through an intuitive mobile or web interface, allowing parents to effortlessly record or upload audio. | To assist caregivers in understanding infant needs accurately and rapidly, reducing parental stress and enhancing the overall quality of childcare. |  |  |  |  |  | 
+  Shape 1 (Rectangle 5): Objective of the Project
+  Shape 2 (Slide Number Placeholder 4): 2
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 2 ---
+  Shape 0 (Content Placeholder 2): Infants communicate primarily through crying, yet distinct cry types (e.g., hunger, pain, sleepiness) often sound alike, making it difficult for inexperienced caregivers to decipher their exact needs. | Misinterpreting a baby's cry can lead to delayed responses and increased parental stress, potentially leaving the infant's needs unmet and impacting their wellbeing. | Currently, there lacks an accessible, AI-driven system capable of analyzing infant cries to provide real-time, reliable feedback, leaving parents largely dependent on guesswork. | 
+  Shape 1 (Rectangle 5): PROBLEM STATEMENT
+  Shape 2 (Slide Number Placeholder 4): 3
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 3 ---
+  Shape 0 (Content Placeholder 2): The system processes recorded infant cries using audio preprocessing techniques—such as noise reduction, MFCC extraction, and spectrogram generation—to convert raw audio into descriptive features. | A deep learning classification model (CNN/LSTM) evaluates these extracted features to accurately categorize the cry into specific needs like hunger, pain, or discomfort. | Real-time predictions are delivered through a user-friendly mobile or web interface, providing caregivers with immediate and actionable insights.
+  Shape 1 (Rectangle 5): PROPOSED SYSTEM
+  Shape 2 (Slide Number Placeholder 4): 4
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 4 ---
+  Shape 0 (Rectangle 5): Block Diagram
+  Shape 1 (Slide Number Placeholder 4): 5
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 5 ---
+  Shape 0 (Content Placeholder 2): Software & Libraries: Python 3.9+ with TensorFlow/PyTorch, Librosa, NumPy, and Scikit-learn for AI model development. | Development Tools: FastAPI/Flask (Backend), Flutter/React (UI), MongoDB/Firebase (Database), and Git/Postman (Testing). | Audio Equipment: High-quality microphone or smartphone to record baby cry samples for model training. | Hardware Specs: PC with at least an i3/i5 processor, 8GB RAM, and 256GB storage for system development.
+  Shape 1 (Rectangle 5):  Hardware & Software Requirements
+  Shape 2 (Slide Number Placeholder 4): 6
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 6 ---
+  Shape 0 (Content Placeholder 2): The AI Infant Cry Analyser successfully identifies distinct cry types using automated audio processing and deep learning, helping parents comprehend infant needs accurately. | The system delivers rapid, real-time predictions through an intuitive user interface, rendering it highly practical for daily parenting care. | Ultimately, this project demonstrates the powerful role of AI in childcare, bridging the communication gap to reduce parental stress and enhance neonatal care. |  |  | 
+  Shape 1 (Rectangle 5): Conclusion
+  Shape 2 (Slide Number Placeholder 4): 7
+  Shape 4 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
+
+--- Slide 7 ---
+  Shape 0 (Content Placeholder 2):  |  | THANK YOU
+  Shape 1 (Slide Number Placeholder 4): 8
+  Shape 2 (Footer Placeholder 2): PDKVCET/AI&DS/Zeroth review/Batch no.1
